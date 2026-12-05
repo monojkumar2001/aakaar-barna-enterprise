@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-demeure: var(--font-fraunces);
+  --font-demeure-sans: var(--font-inter);
+
+  /* warm architectural palette */
+  --color-plaster: #f1ece3;      /* limewash paper — the page */
+  --color-plaster-deep: #e7e0d3; /* recessed panels */
+  --color-ink: #1a1611;          /* warm charcoal — text */
+  --color-espresso: #14110d;     /* dark surround for the film */
+  --color-espresso-soft: #201a13;
+  --color-stone: #8a8175;        /* muted captions */
+  --color-clay: #b06a3f;         /* terracotta accent */
+  --color-clay-soft: #c98a5f;
+  --color-brass: #a6813f;
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+}
+
+:root {
+  --background: #f1ece3;
+  --foreground: #1a1611;
+  --card: #e7e0d3;
+  --card-foreground: #1a1611;
+  --primary: #b06a3f;
+  --primary-foreground: #f1ece3;
+  --muted: #e7e0d3;
+  --muted-foreground: #8a8175;
+  --accent: #e7e0d3;
+  --accent-foreground: #1a1611;
+  --destructive: #b4462f;
+  --border: rgba(26, 22, 17, 0.12);
+  --input: rgba(26, 22, 17, 0.16);
+  --ring: #b06a3f;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-plaster text-ink;
+  }
+  html {
+    @apply font-sans;
+    /* Lenis owns smooth + anchor scrolling */
+  }
+  ::selection {
+    background: #b06a3f;
+    color: #f1ece3;
+  }
+}
+
+/* hairline rules */
+.rule-ink {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26, 22, 17, 0.22), transparent);
+}
+.rule-plaster {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(241, 236, 227, 0.28), transparent);
+}
+
+/* placeholder swatch fallback */
+.frame-ph {
+  background: linear-gradient(150deg, #2a2219, #14110d);
+}
+
+.split-parent {
+  overflow: hidden;
+}
+
+@keyframes cue {
+  0% { transform: translateY(-120%); }
+  60% { transform: translateY(320%); }
+  100% { transform: translateY(320%); }
+}
